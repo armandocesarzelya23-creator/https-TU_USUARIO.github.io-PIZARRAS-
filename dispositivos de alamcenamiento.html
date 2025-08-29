@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora el concepto, la historia y la evolución de los dispositivos de almacenamiento digital.">
+    <title>Almacenamiento - Historia y Futuro de los Datos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ccff;
+            --primary-hover: #0099cc;
+            --secondary-color: #a0aec0;
+            --accent-color: #ffeb3b;
+            --text-light: #e0f2f7;
+            --text-dark: #1a202c;
+            --bg-overlay: rgba(10, 25, 40, 0.9);
+            --content-bg: rgba(255, 255, 255, 0.08);
+            --content-border: rgba(0, 204, 255, 0.3);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('people-5667416.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            z-index: 1;
+            animation: fadeInOverlay 1s ease-out forwards;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 2;
+            background: var(--content-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--content-border);
+            max-width: 900px;
+            width: 95%;
+            margin: auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInContent 1s ease-out forwards 0.5s;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #aaffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.02em;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDownHeader 0.8s ease-out forwards 0.7s;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.2s;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--accent-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 1em;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUpElement 0.7s ease-out forwards;
+        }
+
+        p { margin-bottom: 1.5em; }
+
+        ul {
+            margin: 10px 0 30px 30px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+            line-height: inherit;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDownNav 0.8s ease-out forwards 0.9s;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .source-link {
+            font-size: 0.9em;
+            text-align: right;
+            margin-top: 20px;
+            display: block;
+            opacity: 0;
+            animation: fadeInUpElement 0.8s ease-out forwards;
+        }
+
+        .source-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .source-link a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2em 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpTable 1s ease-out forwards;
+        }
+
+        table th, table td {
+            padding: 1.2em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+        }
+
+        table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        table tr:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Retrasos de animación secuenciales para los elementos */
+        .content-section > h2:nth-of-type(1) { animation-delay: 1.2s; }
+        .content-section > p:nth-of-type(1) { animation-delay: 1.4s; }
+        .content-section > p:nth-of-type(2) { animation-delay: 1.6s; }
+        .content-section > h2:nth-of-type(2) { animation-delay: 1.8s; }
+        .content-section > p:nth-of-type(3) { animation-delay: 2.0s; }
+        .content-section > ul:nth-of-type(1) { animation-delay: 2.2s; }
+        .content-section > h2:nth-of-type(3) { animation-delay: 2.4s; }
+        .content-section > p:nth-of-type(4) { animation-delay: 2.6s; }
+        .content-section > h3:nth-of-type(1) { animation-delay: 2.8s; }
+        .content-section > table:nth-of-type(1) { animation-delay: 3.0s; }
+        .content-section > h3:nth-of-type(2) { animation-delay: 3.2s; }
+        .content-section > ul:nth-of-type(2) { animation-delay: 3.4s; }
+        .content-section > h3:nth-of-type(3) { animation-delay: 3.6s; }
+        .content-section > ul:nth-of-type(3) { animation-delay: 3.8s; }
+        .content-section > .source-link { animation-delay: 4.0s; }
+
+        /* Definición de las animaciones */
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInContent {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownHeader {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownNav {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpElement {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpTable {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Media Queries para Responsive Design */
+        @media (max-width: 768px) {
+            .contenido { padding: 20px; }
+            h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+            h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); margin-top: 2rem; margin-bottom: 1rem; }
+            h3 { font-size: clamp(1.2rem, 2.8vw, 1.5rem); margin-top: 1.5rem; margin-bottom: 0.8rem; }
+            p, li { font-size: 1em; line-height: 1.7; }
+            nav { flex-wrap: wrap; }
+            nav a { margin: 8px; padding: 10px 18px; font-size: 0.9em; }
+            ul { margin-left: 20px; }
+            table { font-size: 0.9em; }
+            table th, table td { padding: 0.8em; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .contenido { width: 98%; padding: 15px; }
+            h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+            nav { flex-direction: column; align-items: stretch; }
+            nav a { margin: 5px 0; width: auto; }
+            /* Patrón de tabla responsiva para móviles */
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--content-border); margin-bottom: 10px; }
+            td {
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td::before {
+                position: absolute;
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                content: attr(data-label);
+            }
+        }
+
+        /* Preferencias de accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            :root {
+                --content-bg: rgba(0, 0, 0, 0.95);
+                --content-border: var(--primary-color);
+                --shadow-light: 0 4px 8px rgba(0, 255, 255, 0.5);
+                --shadow-medium: 0 8px 16px rgba(0, 255, 255, 0.7);
+                --shadow-heavy: 0 12px 24px rgba(0, 255, 255, 0.9);
+                --text-light: #ffffff;
+            }
+            table th {
+                background-color: var(--primary-color);
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenido content-section">
+    <h1>Dispositivos de Almacenamiento: Concepto, Historia y Evolución</h1>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="redes.html">redes</a>
+        <a href="comunicaciones.html">comunicaciones</a>
+        <a href="unión.html">unión</a>
+    </nav>
+
+    <h2>Concepto de Almacenamiento Digital</h2>
+    <p>El almacenamiento digital es el proceso fundamental de guardar y conservar datos e información de manera electrónica en un formato que puede ser leído y procesado por sistemas informáticos. Es la "memoria" de nuestros dispositivos y redes, permitiendo que la información persista más allá de su uso inmediato. Desde un simple documento de texto hasta complejos sistemas operativos, bases de datos masivas y colecciones multimedia, todo depende de una infraestructura de almacenamiento eficiente y fiable para su existencia y accesibilidad.</p>
+    <p>La capacidad de almacenar datos de manera persistente es lo que transforma una computadora en una herramienta verdaderamente útil, capaz de recordar y reutilizar información, aprender y evolucionar. En el contexto de las redes, el almacenamiento no solo se refiere a los discos internos de un equipo, sino también a sistemas centralizados y distribuidos que permiten a múltiples usuarios y aplicaciones acceder a la misma información de forma simultánea.</p>
+
+    <h2>Historia y Evolución del Almacenamiento</h2>
+    <p>La necesidad de almacenar información es tan antigua como la civilización, pero el almacenamiento digital ha evolucionado de forma exponencial en el último siglo.</p>
+    <ul>
+        <li><strong>Década de 1940-1950: Tarjetas Perforadas y Cintas Magnéticas:</strong> Los primeros métodos de almacenamiento digital incluían tarjetas con agujeros para representar datos y cintas magnéticas, que ofrecían mayor capacidad y eran reutilizables. Eran lentos y secuenciales.</li>
+        <li><strong>Década de 1950-1960: Tambores Magnéticos y Discos Duros Primitivos:</strong> Los tambores magnéticos ofrecieron un acceso más rápido. En 1956, IBM introdujo el RAMAC 305, el primer disco duro, una máquina enorme que almacenaba 5 MB.</li>
+        <li><strong>Década de 1970-1980: Disquetes y Discos Duros Más Compactos:</strong> Los disquetes (floppy disks) se popularizaron para transportar pequeñas cantidades de datos. Los discos duros comenzaron a reducir su tamaño y aumentar su capacidad, convirtiéndose en el estándar para el almacenamiento interno de las computadoras personales.</li>
+        <li><strong>Década de 1990: CD-ROM y Almacenamiento Óptico:</strong> Los CD-ROM revolucionaron la distribución de software y multimedia debido a su bajo costo y mayor capacidad (650-700 MB). Más tarde, DVD y Blu-ray expandieron estas capacidades.</li>
+        <li><strong>Década de 2000: Unidades Flash USB y Almacenamiento en Red (NAS/SAN):</strong> La memoria flash permitió la creación de las unidades USB, portátiles y convenientes. Al mismo tiempo, el crecimiento de las redes impulsó soluciones de almacenamiento compartido como los NAS (almacenamiento conectado a la red) y las SAN (redes de área de almacenamiento), vitales para empresas.</li>
+        <li><strong>Década de 2010 en adelante: SSD y la Nube:</strong> Las unidades de estado sólido (SSD), basadas en memoria flash, reemplazaron a los HDD en muchos equipos por su velocidad y durabilidad. Paralelamente, el "almacenamiento en la nube" (servicios como Google Drive, Dropbox, AWS S3) se volvió omnipresente, ofreciendo acceso ubicuo a los datos sin necesidad de hardware local.</li>
+    </ul>
+
+    <h2>Tipos de Dispositivos de Almacenamiento Modernos</h2>
+    <p>Hoy en día, la variedad de dispositivos de almacenamiento es amplia, cada uno con sus propias ventajas y aplicaciones.</p>
+
+    <h3>Almacenamiento Interno (Principalmente para Sistemas y Aplicaciones)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo de Dispositivo</th>
+                <th>Tecnología</th>
+                <th>Características Clave</th>
+                <th>Uso Típico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Tipo de Dispositivo"><strong>HDD (Disco Duro Magnético)</strong></td>
+                <td data-label="Tecnología">Magnética, platos giratorios.</td>
+                <td data-label="Características Clave">Alta capacidad, bajo costo por GB, lento.</td>
+                <td data-label="Uso Típico">Almacenamiento masivo, copias de seguridad, servidores.</td>
+            </tr>
+            <tr>
+                <td data-label="Tipo de Dispositivo"><strong>SSD (Unidad de Estado Sólido)</strong></td>
+                <td data-label="Tecnología">Memoria Flash NAND.</td>
+                <td data-label="Características Clave">Alta velocidad, duradero, silencioso, eficiente.</td>
+                <td data-label="Uso Típico">Sistema operativo, aplicaciones, juegos, portátiles de alto rendimiento.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Almacenamiento Externo y Portátil</h3>
+    <ul>
+        <li><strong>Unidades Flash USB:</strong> Pequeños dispositivos portátiles para transferencia rápida de archivos.</li>
+        <li><strong>Tarjetas SD/MicroSD:</strong> Usadas en cámaras, smartphones y drones para expandir almacenamiento.</li>
+        <li><strong>Discos Duros Externos:</strong> HDDs o SSDs en carcasas externas, para copias de seguridad o transporte.</li>
+    </ul>
+
+    <h3>Almacenamiento en Red y la Nube</h3>
+    <ul>
+        <li><strong>NAS (Network Attached Storage):</strong> Servidores de almacenamiento dedicados que se conectan a una red, permitiendo que múltiples usuarios y dispositivos accedan a archivos compartidos. Ideal para hogares y pequeñas empresas.</li>
+        <li><strong>SAN (Storage Area Network):</strong> Una red dedicada de alta velocidad que conecta servidores a recursos de almacenamiento compartido. Utilizada en entornos empresariales y centros de datos para aplicaciones de alto rendimiento.</li>
+        <li><strong>Almacenamiento en la Nube:</strong> Los datos se guardan en servidores remotos mantenidos por terceros y se accede a ellos a través de Internet. Ofrece escalabilidad, accesibilidad global y reduce la necesidad de hardware local.</li>
+    </ul>
+
+    <p class="source-link">
+        Fuente: <a href="https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/que-es-el-almacenamiento-digital/" target="_blank">IONOS - Qué es el almacenamiento digital</a>,
+        <a href="https://www.redeszone.net/tutoriales/almacenamiento/tipos-almacenamiento/" target="_blank">RedesZone - Tipos de Almacenamiento</a>,
+        <a href="https://www.iberdrola.com/innovacion/evolucion-almacenamiento-datos" target="_blank">Iberdrola - Evolución del almacenamiento de datos</a>
+    </p>
+
+</div>
+
+</body>
+</html>

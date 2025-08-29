@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora los fundamentos, tipos y evolución de las redes informáticas">
+    <title>Redes - Conectividad Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ccff;
+            --primary-hover: #0099cc;
+            --secondary-color: #a0aec0;
+            --accent-color: #ffeb3b;
+            --text-light: #e0f2f7;
+            --text-dark: #1a202c;
+            --bg-overlay: rgba(10, 25, 40, 0.9);
+            --content-bg: rgba(255, 255, 255, 0.08);
+            --content-border: rgba(0, 204, 255, 0.3);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('social-media-6721926.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            z-index: 1;
+            animation: fadeInOverlay 1s ease-out forwards;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 2;
+            background: var(--content-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--content-border);
+            max-width: 900px;
+            width: 95%;
+            margin: auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInContent 1s ease-out forwards 0.5s;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #aaffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.02em;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDownHeader 0.8s ease-out forwards 0.7s;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.2s;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--accent-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.5s;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 1em;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUpElement 0.7s ease-out forwards;
+        }
+
+        p { margin-bottom: 1.5em; }
+
+        ul {
+            margin: 10px 0 30px 30px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+            line-height: inherit;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDownNav 0.8s ease-out forwards 0.9s;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .source-link {
+            font-size: 0.9em;
+            text-align: right;
+            margin-top: 20px;
+            display: block;
+            opacity: 0;
+            animation: fadeInUpElement 0.8s ease-out forwards 2s;
+        }
+
+        .source-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .source-link a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2em 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpTable 1s ease-out forwards 2s;
+        }
+
+        table th, table td {
+            padding: 1.2em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+        }
+
+        table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        table tr:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Delay para animaciones de cada elemento */
+        p:nth-of-type(1) { animation-delay: 1.6s; }
+        p:nth-of-type(2) { animation-delay: 1.8s; }
+        p:nth-of-type(3) { animation-delay: 2.1s; }
+        p:nth-of-type(4) { animation-delay: 2.4s; }
+        ul:nth-of-type(1) { animation-delay: 1.4s; }
+        ul:nth-of-type(2) { animation-delay: 1.7s; }
+        ul:nth-of-type(3) { animation-delay: 2.0s; }
+        ul:nth-of-type(4) { animation-delay: 2.3s; }
+        
+        /* Definición de las animaciones */
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInContent {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownHeader {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownNav {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpElement {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpTable {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Media Queries para Responsive Design */
+        @media (max-width: 768px) {
+            .contenido { padding: 20px; }
+            h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+            h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); margin-top: 2rem; margin-bottom: 1rem; }
+            h3 { font-size: clamp(1.2rem, 2.8vw, 1.5rem); margin-top: 1.5rem; margin-bottom: 0.8rem; }
+            p, li { font-size: 1em; line-height: 1.7; }
+            nav a { margin: 8px; padding: 10px 18px; font-size: 0.9em; }
+            ul { margin-left: 20px; }
+            table { font-size: 0.9em; }
+            table th, table td { padding: 0.8em; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .contenido { width: 98%; padding: 15px; }
+            h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+            nav { flex-direction: column; align-items: stretch; }
+            nav a { margin: 5px 0; width: auto; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--content-border); margin-bottom: 10px; }
+            td { 
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td::before {
+                position: absolute;
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                content: attr(data-label);
+            }
+        }
+
+        /* Preferencias de accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            :root {
+                --content-bg: rgba(0, 0, 0, 0.95);
+                --content-border: var(--primary-color);
+                --shadow-light: 0 4px 8px rgba(0, 255, 255, 0.5);
+                --shadow-medium: 0 8px 16px rgba(0, 255, 255, 0.7);
+                --shadow-heavy: 0 12px 24px rgba(0, 255, 255, 0.9);
+                --text-light: #ffffff;
+            }
+            table th {
+                background-color: var(--primary-color);
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenido">
+    <h1>Fundamentos de Redes</h1>
+    
+    <nav>
+        <a href="http://127.0.0.1:5500/index.html">Inicio</a>
+        <a href="http://127.0.0.1:5500/comunicaciones.html">Comunicaciones</a>
+        <a href="http://127.0.0.1:5500/uni%C3%B3n.html">Unión</a>
+        <a href="http://127.0.0.1:5500/dispositivos%20de%20alamcenamiento.html">Almacenamiento</a>
+    </nav>
+
+    <h2>¿Qué es una red?</h2>
+    <p>Una red informática es un conjunto de dispositivos interconectados, como computadoras, servidores, impresoras y otros periféricos, que pueden comunicarse entre sí para compartir datos, recursos y servicios. Esta interconexión puede ser física (a través de cables) o inalámbrica (mediante ondas de radio), y constituye la columna vertebral de la comunicación digital moderna, permitiendo la colaboración y el acceso a la información a escala global.</p>
+
+    <h2>Funciones principales</h2>
+    <ul>
+        <li><strong>Compartir recursos:</strong> Permite que múltiples usuarios accedan y utilicen recursos comunes como impresoras, escáneres, almacenamiento en red (servidores de archivos) y conexiones a internet, optimizando su uso y reduciendo costos.</li>
+        <li><strong>Facilitar la comunicación:</strong> Las redes son esenciales para la comunicación instantánea y diferida, incluyendo el intercambio de mensajes, videollamadas, correo electrónico y plataformas de colaboración en tiempo real.</li>
+        <li><strong>Permitir el acceso remoto:</strong> Habilita a los usuarios a acceder a sus datos y aplicaciones desde cualquier lugar con conexión a la red, fundamental para el teletrabajo y la movilidad.</li>
+        <li><strong>Centralizar la administración y mejorar la seguridad:</strong> Ofrecen la capacidad de gestionar la seguridad, las actualizaciones y el acceso de los usuarios desde un punto central, lo que simplifica el mantenimiento y fortalece la protección de datos.</li>
+    </ul>
+
+    <h2>Historia y Evolución de las Redes</h2>
+    <p>La historia de las redes informáticas comienza a finales de los años 60 con el desarrollo de <strong>ARPANET</strong> por la Agencia de Proyectos de Investigación Avanzados (ARPA) del Departamento de Defensa de EE.UU. Su objetivo inicial era permitir la comunicación entre computadoras de diferentes universidades y centros de investigación, incluso si una parte de la red fallaba. Esta fue la semilla de lo que hoy conocemos como Internet.</p>
+    <p>En los años 70, se introdujeron los protocolos <strong>TCP/IP</strong> (Transmission Control Protocol/Internet Protocol), que se convirtieron en el estándar para la comunicación en red. La década de los 80 vio el surgimiento de las <strong>Redes de Área Local (LAN)</strong>, que permitieron a las empresas conectar computadoras dentro de sus oficinas. Durante los 90, la popularización de la <strong>World Wide Web</strong> transformó Internet de una herramienta académica y militar a una plataforma global accesible al público, impulsando el desarrollo exponencial de la infraestructura de red.</p>
+    <p>El siglo XXI trajo consigo las redes inalámbricas (Wi-Fi), la fibra óptica, las redes móviles (3G, 4G, 5G) y la computación en la nube, revolucionando la forma en que nos conectamos. Hoy en día, las redes son más diversas, rápidas y seguras que nunca, soportando desde dispositivos IoT hasta inteligencias artificiales.</p>
+
+    <h2>Tipos de redes informáticas</h2>
+    <p>Las redes se clasifican principalmente por su ubicación geográfica, el medio que utilizan para transmitir datos y la forma de comunicación entre dispositivos.</p>
+
+    <h3>📍 Por área geográfica</h3>
+    <ul>
+        <li><strong>PAN (Personal Area Network):</strong> Conecta dispositivos de un solo usuario en un espacio muy reducido (ej. auriculares Bluetooth, smartphone, smartwatch). Su alcance es de unos pocos metros.</li>
+        <li><strong>LAN (Local Area Network):</strong> Cubre espacios pequeños como hogares, escuelas, oficinas o edificios. Permiten una alta velocidad de transferencia de datos dentro de un área limitada.</li>
+        <li><strong>MAN (Metropolitan Area Network):</strong> Interconecta redes LAN dentro de una ciudad o zona urbana, a menudo utilizando infraestructura de alta capacidad como fibra óptica.</li>
+        <li><strong>WAN (Wide Area Network):</strong> Cubre grandes distancias geográficas, como países o continentes. Internet es el ejemplo más grande de una WAN. Utilizan tecnologías como líneas telefónicas, satélites o fibra óptica.</li>
+        <li><strong>SD-WAN (Software-Defined Wide Area Network):</strong> Una versión moderna de WAN que utiliza software para gestionar y optimizar el tráfico de red en grandes distancias, mejorando el rendimiento y reduciendo costos.</li>
+    </ul>
+
+    <h3>🔌 Por medio de transmisión</h3>
+    <ul>
+        <li><strong>Redes cableadas:</strong> Utilizan cables físicos para la transmisión de datos. Los tipos comunes incluyen:
+            <ul>
+                <li>**Ethernet (par trenzado):** Común en LANs, económico y fácil de instalar.</li>
+                <li>**Coaxial:** Usado en redes de televisión por cable y algunas redes antiguas.</li>
+                <li>**Fibra óptica:** Ofrece las velocidades más altas y mayor ancho de banda a largas distancias, inmune a interferencias electromagnéticas.</li>
+            </ul>
+        </li>
+        <li><strong>Redes inalámbricas:</strong> Transmiten datos a través de ondas electromagnéticas sin necesidad de cables físicos. Ejemplos incluyen:
+            <ul>
+                <li>**Wi-Fi:** Muy extendida en hogares y oficinas para acceso a internet.</li>
+                <li>**Bluetooth:** Para conexiones de corto alcance entre dispositivos (ej. auriculares, teclados).</li>
+                <li>**Radiofrecuencia:** Utilizada en diversas aplicaciones, desde comunicaciones de radio hasta redes industriales.</li>
+                <li>**Infrarrojo:** Usado para conexiones de muy corto alcance y línea de vista (ej. controles remotos).</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>🔗 Por tipo de comunicación</h3>
+    <ul>
+        <li><strong>Punto a punto:</strong> Conexión directa y exclusiva entre dos dispositivos. (ej. un cable entre dos computadoras).</li>
+        <li><strong>Multipunto:</strong> Varios dispositivos comparten un solo canal de comunicación. (ej. una red Wi-Fi donde varios dispositivos se conectan a un mismo router).</li>
+        <li><strong>Transmisión (Broadcast):</strong> Un dispositivo envía datos que pueden ser recibidos por todos los demás dispositivos en la red. (ej. transmisiones de radio o televisión).</li>
+        <li><strong>VPN (Red privada virtual):</strong> Crea una conexión segura y cifrada a través de una red pública (como Internet), permitiendo a los usuarios acceder a recursos de una red privada como si estuvieran físicamente conectados a ella.</li>
+    </ul>
+
+    <p class="source-link">
+        Fuente: <a href="https://www.utan.edu.mx/blog/tipos-de-redes-tecnologia" target="_blank">UTAN - Tipos de redes</a>
+    </p>
+
+    <h2>Cuadro Comparativo: LAN vs. WAN</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Característica</th>
+                <th>LAN (Local Area Network)</th>
+                <th>WAN (Wide Area Network)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Característica"><strong>Alcance Geográfico</strong></td>
+                <td data-label="LAN (Local Area Network)">Pequeño (hogar, oficina, edificio)</td>
+                <td data-label="WAN (Wide Area Network)">Grande (ciudades, países, continentes)</td>
+            </tr>
+            <tr>
+                <td data-label="Característica"><strong>Velocidad de Datos</strong></td>
+                <td data-label="LAN (Local Area Network)">Alta (100 Mbps a 10 Gbps o más)</td>
+                <td data-label="WAN (Wide Area Network)">Menor que LAN, variable (Mb a Gb)</td>
+            </tr>
+            <tr>
+                <td data-label="Característica"><strong>Coste</strong></td>
+                <td data-label="LAN (Local Area Network)">Relativamente bajo de implementar</td>
+                <td data-label="WAN (Wide Area Network)">Alto, requiere infraestructura de telecomunicaciones</td>
+            </tr>
+            <tr>
+                <td data-label="Característica"><strong>Propiedad</strong></td>
+                <td data-label="LAN (Local Area Network)">Comúnmente privada</td>
+                <td data-label="WAN (Wide Area Network)">Puede ser privada o pública (Internet)</td>
+            </tr>
+            <tr>
+                <td data-label="Característica"><strong>Tecnologías Usadas</strong></td>
+                <td data-label="LAN (Local Area Network)">Ethernet, Wi-Fi</td>
+                <td data-label="WAN (Wide Area Network)">Fibra óptica, MPLS, satélite, líneas arrendadas</td>
+            </tr>
+            <tr>
+                <td data-label="Característica"><strong>Ejemplos</strong></td>
+                <td data-label="LAN (Local Area Network)">Red de una casa, red de una oficina</td>
+                <td data-label="WAN (Wide Area Network)">Internet, red corporativa global</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Redes de almacenamiento: NAS y SAN</h2>
+    <p>El almacenamiento de datos es un componente crítico de cualquier infraestructura de red. Los sistemas <strong>NAS</strong> y <strong>SAN</strong> son dos enfoques fundamentales para gestionar y acceder a grandes volúmenes de información en un entorno de red.</p>
+    <p><strong>NAS (Network Attached Storage)</strong> es un dispositivo de almacenamiento dedicado que se conecta directamente a una red Ethernet y permite que múltiples usuarios y dispositivos en esa red accedan a archivos de forma centralizada. Funciona como un servidor de archivos especializado, proporcionando almacenamiento a nivel de archivo a través de protocolos como NFS o SMB/CIFS. Es ideal para pequeñas y medianas empresas o entornos domésticos que necesitan compartir archivos de manera sencilla y eficiente.</p>
+
+    <p><strong>SAN (Storage Area Network)</strong> es una red especializada de alta velocidad diseñada para conectar servidores con dispositivos de almacenamiento. A diferencia de NAS, SAN proporciona acceso a nivel de bloque (como si fuera un disco duro local) a los datos, lo que la hace ideal para aplicaciones que requieren un rendimiento extremo, como bases de datos grandes, entornos de virtualización y centros de datos empresariales. Utiliza tecnologías como Fibre Channel o iSCSI para lograr una baja latencia y un alto rendimiento.</p>
+
+    <ul>
+        <li>Usa tecnologías como Fibre Channel o iSCSI para una comunicación ultra-rápida.</li>
+        <li>Ofrece alto rendimiento y acceso por bloques, lo que es crucial para aplicaciones exigentes.</li>
+        <li>Ideal para bases de datos complejas, virtualización y grandes sistemas de gestión empresarial donde el rendimiento es crítico.</li>
+    </ul>
+</div>
+
+</body>
+</html>

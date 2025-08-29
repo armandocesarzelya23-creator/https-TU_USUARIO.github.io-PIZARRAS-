@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora los fundamentos y tipos de comunicación digital en redes informáticas.">
+    <title>Comunicaciones - El Flujo de la Información</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ccff;
+            --primary-hover: #0099cc;
+            --secondary-color: #a0aec0;
+            --accent-color: #ffeb3b;
+            --text-light: #e0f2f7;
+            --text-dark: #1a202c;
+            --bg-overlay: rgba(10, 25, 40, 0.9);
+            --content-bg: rgba(255, 255, 255, 0.08);
+            --content-border: rgba(0, 204, 255, 0.3);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('technology-7978107.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            z-index: 1;
+            animation: fadeInOverlay 1s ease-out forwards;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 2;
+            background: var(--content-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--content-border);
+            max-width: 900px;
+            width: 95%; /* Ajustado para mejor control en móviles */
+            margin: auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInContent 1s ease-out forwards 0.5s;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #aaffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.02em;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDownHeader 0.8s ease-out forwards 0.7s;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.2s;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--accent-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.5s;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 1em;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUpElement 0.7s ease-out forwards;
+        }
+
+        p { margin-bottom: 1.5em; }
+
+        ul {
+            margin: 10px 0 30px 30px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+            line-height: inherit;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDownNav 0.8s ease-out forwards 0.9s;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .source-link {
+            font-size: 0.9em;
+            text-align: right;
+            margin-top: 20px;
+            display: block;
+            opacity: 0;
+            animation: fadeInUpElement 0.8s ease-out forwards 2.5s;
+        }
+
+        .source-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .source-link a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2em 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpTable 1s ease-out forwards 2s;
+        }
+
+        table th, table td {
+            padding: 1.2em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+        }
+
+        table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        table tr:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Delay para animaciones de cada elemento */
+        .content-section > h2:nth-of-type(1) { animation-delay: 1.2s; }
+        .content-section > p:nth-of-type(1) { animation-delay: 1.4s; }
+        .content-section > h2:nth-of-type(2) { animation-delay: 1.6s; }
+        .content-section > p:nth-of-type(2) { animation-delay: 1.8s; }
+        .content-section > ul:nth-of-type(1) { animation-delay: 2.0s; }
+        .content-section > h2:nth-of-type(3) { animation-delay: 2.2s; }
+        .content-section > h3:nth-of-type(1) { animation-delay: 2.4s; }
+        .content-section > table:nth-of-type(1) { animation-delay: 2.6s; }
+        .content-section > h3:nth-of-type(2) { animation-delay: 3.0s; }
+        .content-section > ul:nth-of-type(2) { animation-delay: 3.2s; }
+        .content-section > h2:nth-of-type(4) { animation-delay: 3.4s; }
+        .content-section > p:nth-of-type(3) { animation-delay: 3.6s; }
+        .content-section > ul:nth-of-type(3) { animation-delay: 3.8s; }
+        .content-section > .source-link { animation-delay: 4.0s; }
+
+        /* Definición de las animaciones */
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInContent {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownHeader {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownNav {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpElement {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpTable {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Media Queries para Responsive Design */
+        @media (max-width: 768px) {
+            .contenido { padding: 20px; }
+            h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+            h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); margin-top: 2rem; margin-bottom: 1rem; }
+            h3 { font-size: clamp(1.2rem, 2.8vw, 1.5rem); margin-top: 1.5rem; margin-bottom: 0.8rem; }
+            p, li { font-size: 1em; line-height: 1.7; }
+            nav { flex-wrap: wrap; }
+            nav a { margin: 8px; padding: 10px 18px; font-size: 0.9em; }
+            ul { margin-left: 20px; }
+            table { font-size: 0.9em; }
+            table th, table td { padding: 0.8em; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .contenido { width: 98%; padding: 15px; }
+            h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+            nav { flex-direction: column; align-items: stretch; }
+            nav a { margin: 5px 0; width: auto; }
+            /* Patrón de tabla responsiva para móviles */
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--content-border); margin-bottom: 10px; }
+            td {
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td::before {
+                position: absolute;
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                content: attr(data-label);
+            }
+        }
+
+        /* Preferencias de accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            :root {
+                --content-bg: rgba(0, 0, 0, 0.95);
+                --content-border: var(--primary-color);
+                --shadow-light: 0 4px 8px rgba(0, 255, 255, 0.5);
+                --shadow-medium: 0 8px 16px rgba(0, 255, 255, 0.7);
+                --shadow-heavy: 0 12px 24px rgba(0, 255, 255, 0.9);
+                --text-light: #ffffff;
+            }
+            table th {
+                background-color: var(--primary-color);
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenido content-section">
+    <h1>Comunicaciones Digitales</h1>
+
+    <nav>
+        <a href="http://127.0.0.1:5500/index.html">Inicio</a>
+        <a href="http://127.0.0.1:5500/redes.html">Redes</a>
+        <a href="http://127.0.0.1:5500/uni%C3%B3n.html">Unión</a>
+        <a href="http://127.0.0.1:5500/dispositivos%20de%20alamcenamiento.html">Almacenamiento</a>
+    </nav>
+
+    <h2>¿Qué es la Comunicación Digital?</h2>
+    <p>La comunicación digital se refiere al intercambio de información y datos a través de medios electrónicos y tecnologías de red. A diferencia de las formas tradicionales de comunicación, la digitalización permite una transmisión más rápida, eficiente y a menudo global de mensajes, voz, video y todo tipo de datos. Es la base de nuestro mundo interconectado, desde el simple envío de un correo electrónico hasta la transmisión de video en tiempo real.</p>
+
+    <h2>Elementos Clave de la Comunicación Digital</h2>
+    <p>Para que la comunicación digital sea efectiva, varios componentes trabajan en conjunto:</p>
+    <ul>
+        <li><strong>Emisor:</strong> El dispositivo o entidad que inicia el envío del mensaje o dato (ej. tu computadora, un servidor).</li>
+        <li><strong>Mensaje:</strong> La información codificada que se desea transmitir (ej. un texto, una imagen, un archivo de audio).</li>
+        <li><strong>Medio de Transmisión:</strong> El canal físico o inalámbrico por el cual viaja el mensaje (ej. cable Ethernet, fibra óptica, ondas de radio Wi-Fi).</li>
+        <li><strong>Protocolo:</strong> Un conjunto de reglas estandarizadas que definen cómo se formatean, transmiten, reciben y procesan los datos para asegurar que emisor y receptor se "entiendan".</li>
+        <li><strong>Receptor:</strong> El dispositivo o entidad que recibe y decodifica el mensaje (ej. el smartphone de un amigo, un servidor web).</li>
+        <li><strong>Codificación/Decodificación:</strong> El proceso de convertir la información en un formato digital apto para la transmisión y luego revertir ese proceso al recibirla.</li>
+        <li><strong>Ruido:</strong> Cualquier interferencia que pueda distorsionar el mensaje durante la transmisión.</li>
+    </ul>
+
+    <h2>Tipos de Comunicación Digital</h2>
+    <h3>Por la Sincronización</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Características</th>
+                <th>Ejemplos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Tipo"><strong>Comunicación Síncrona</strong></td>
+                <td data-label="Descripción">Requiere que emisor y receptor estén activos y presentes al mismo tiempo. La interacción es en tiempo real.</td>
+                <td data-label="Características">Inmediatez, retroalimentación instantánea, puede ser menos flexible en horarios.</td>
+                <td data-label="Ejemplos">Videollamadas, chats en vivo, llamadas telefónicas IP.</td>
+            </tr>
+            <tr>
+                <td data-label="Tipo"><strong>Comunicación Asíncrona</strong></td>
+                <td data-label="Descripción">No requiere que emisor y receptor estén activos simultáneamente. Los mensajes se envían y reciben en diferentes momentos.</td>
+                <td data-label="Características">Flexibilidad horaria, permite reflexión antes de responder, puede haber retrasos en la retroalimentación.</td>
+                <td data-label="Ejemplos">Correo electrónico, foros de discusión, mensajes de texto (SMS), blogs.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Por el Alcance de la Transmisión</h3>
+    <ul>
+        <li><strong>Unicast:</strong> La transmisión se envía desde un único emisor a un único receptor específico (ej. navegar por una página web, enviar un correo personal).</li>
+        <li><strong>Multicast:</strong> La transmisión se envía desde un único emisor a un grupo específico de receptores interesados (ej. streaming de video a suscriptores, actualización de software a un grupo de dispositivos).</li>
+        <li><strong>Broadcast:</strong> La transmisión se envía desde un único emisor a todos los receptores posibles dentro de la red (ej. transmisiones de radio o televisión, paquetes ARP en una LAN).</li>
+    </ul>
+
+    <h2>Protocolos de Comunicación Fundamentales</h2>
+    <p>Los protocolos son las "lenguas" que hablan los dispositivos para comunicarse. Sin ellos, el caos reinaría en la red.</p>
+    <ul>
+        <li><strong>TCP/IP (Transmission Control Protocol/Internet Protocol):</strong> Es la base de Internet. TCP se encarga de que los datos lleguen completos y en orden, mientras que IP maneja el direccionamiento de los paquetes.</li>
+        <li><strong>HTTP (Hypertext Transfer Protocol):</strong> Utilizado para la World Wide Web. Permite a los navegadores solicitar y recibir páginas web de los servidores. HTTPS es la versión segura (cifrada).</li>
+        <li><strong>FTP (File Transfer Protocol):</strong> Para la transferencia de archivos entre un cliente y un servidor en una red.</li>
+        <li><strong>SMTP (Simple Mail Transfer Protocol):</strong> Utilizado para el envío de correo electrónico.</li>
+        <li><strong>DNS (Domain Name System):</strong> Traduce nombres de dominio (como google.com) a direcciones IP numéricas, permitiendo que los dispositivos se encuentren en la red.</li>
+    </ul>
+
+    <p class="source-link">
+        Fuente: <a href="https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/comunicacion-digital/" target="_blank">IONOS - Comunicación Digital</a>
+    </p>
+</div>
+
+</body>
+</html>

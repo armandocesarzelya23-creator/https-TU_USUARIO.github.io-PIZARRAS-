@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora las topologías y dispositivos que permiten la unión de elementos en redes informáticas.">
+    <title>Unión - Interconexión de Redes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ccff;
+            --primary-hover: #0099cc;
+            --secondary-color: #a0aec0;
+            --accent-color: #ffeb3b;
+            --text-light: #e0f2f7;
+            --text-dark: #1a202c;
+            --bg-overlay: rgba(10, 25, 40, 0.9);
+            --content-bg: rgba(255, 255, 255, 0.08);
+            --content-border: rgba(0, 204, 255, 0.3);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --border-radius: 15px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('abstract-6210564.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            z-index: 1;
+            animation: fadeInOverlay 1s ease-out forwards;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 2;
+            background: var(--content-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--content-border);
+            max-width: 900px;
+            width: 95%;
+            margin: auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInContent 1s ease-out forwards 0.5s;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #aaffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.02em;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDownHeader 0.8s ease-out forwards 0.7s;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.2s;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--accent-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpText 0.8s ease-out forwards 1.5s;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 1em;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUpElement 0.7s ease-out forwards;
+        }
+
+        p { margin-bottom: 1.5em; }
+
+        ul {
+            margin: 10px 0 30px 30px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8em;
+            margin-bottom: 0.8em;
+        }
+
+        ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+            line-height: inherit;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDownNav 0.8s ease-out forwards 0.9s;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .source-link {
+            font-size: 0.9em;
+            text-align: right;
+            margin-top: 20px;
+            display: block;
+            opacity: 0;
+            animation: fadeInUpElement 0.8s ease-out forwards;
+        }
+
+        .source-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .source-link a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2em 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUpTable 1s ease-out forwards;
+        }
+
+        table th, table td {
+            padding: 1.2em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+        }
+
+        table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        table tr:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Retrasos de animación para cada elemento */
+        .content-section > h2:nth-of-type(1) { animation-delay: 1.2s; }
+        .content-section > p:nth-of-type(1) { animation-delay: 1.4s; }
+        .content-section > h2:nth-of-type(2) { animation-delay: 1.6s; }
+        .content-section > p:nth-of-type(2) { animation-delay: 1.8s; }
+        .content-section > h3:nth-of-type(1) { animation-delay: 2.0s; }
+        .content-section > ul:nth-of-type(1) { animation-delay: 2.2s; }
+        .content-section > h3:nth-of-type(2) { animation-delay: 2.4s; }
+        .content-section > table:nth-of-type(1) { animation-delay: 2.6s; }
+        .content-section > h2:nth-of-type(3) { animation-delay: 2.8s; }
+        .content-section > p:nth-of-type(3) { animation-delay: 3.0s; }
+        .content-section > h3:nth-of-type(3) { animation-delay: 3.2s; }
+        .content-section > ul:nth-of-type(2) { animation-delay: 3.4s; }
+        .content-section > h3:nth-of-type(4) { animation-delay: 3.6s; }
+        .content-section > table:nth-of-type(2) { animation-delay: 3.8s; }
+        .content-section > .source-link { animation-delay: 4.0s; }
+
+        /* Definición de las animaciones */
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInContent {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownHeader {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDownNav {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpElement {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpTable {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Media Queries para Responsive Design */
+        @media (max-width: 768px) {
+            .contenido { padding: 20px; }
+            h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+            h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); margin-top: 2rem; margin-bottom: 1rem; }
+            h3 { font-size: clamp(1.2rem, 2.8vw, 1.5rem); margin-top: 1.5rem; margin-bottom: 0.8rem; }
+            p, li { font-size: 1em; line-height: 1.7; }
+            nav { flex-wrap: wrap; }
+            nav a { margin: 8px; padding: 10px 18px; font-size: 0.9em; }
+            ul { margin-left: 20px; }
+            table { font-size: 0.9em; }
+            table th, table td { padding: 0.8em; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .contenido { width: 98%; padding: 15px; }
+            h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+            nav { flex-direction: column; align-items: stretch; }
+            nav a { margin: 5px 0; width: auto; }
+            /* Patrón de tabla responsiva para móviles */
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--content-border); margin-bottom: 10px; }
+            td {
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td::before {
+                position: absolute;
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                content: attr(data-label);
+            }
+        }
+
+        /* Preferencias de accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (prefers-contrast: high) {
+            :root {
+                --content-bg: rgba(0, 0, 0, 0.95);
+                --content-border: var(--primary-color);
+                --shadow-light: 0 4px 8px rgba(0, 255, 255, 0.5);
+                --shadow-medium: 0 8px 16px rgba(0, 255, 255, 0.7);
+                --shadow-heavy: 0 12px 24px rgba(0, 255, 255, 0.9);
+                --text-light: #ffffff;
+            }
+            table th {
+                background-color: var(--primary-color);
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenido content-section">
+    <h1>Unión en Redes: Topologías y Dispositivos</h1>
+
+    <nav>
+        <a href="http://127.0.0.1:5500/index.html">Inicio</a>
+        <a href="http://127.0.0.1:5500/redes.html">redes</a>
+        <a href="http://127.0.0.1:5500/comunicaciones.html">comunicaciones</a>
+        <a href="http://127.0.0.1:5500/dispositivos%20de%20alamcenamiento.html">Almacenamiento</a>
+    </nav>
+
+    <h2>Concepto de Unión en Redes</h2>
+    <p>En el mundo de las redes informáticas, la "unión" se refiere a cómo los diversos elementos (computadoras, servidores, impresoras, etc.) se conectan físicamente y lógicamente para formar una red cohesiva. Esta interconexión es fundamental para permitir el flujo de datos, la compartición de recursos y la comunicación entre todos los dispositivos. Comprender los métodos y dispositivos de unión es crucial para diseñar, implementar y mantener redes eficientes y fiables.</p>
+
+    <h2>Topologías de Red</h2>
+    <p>La topología de red describe la disposición física o lógica de los nodos y los enlaces en una red. Es la "forma" en que los dispositivos están conectados entre sí. Elegir la topología adecuada impacta directamente en el rendimiento, la fiabilidad, la escalabilidad y el costo de una red.</p>
+
+    <h3>Tipos Principales de Topologías:</h3>
+    <ul>
+        <li><strong>Topología de Bus:</strong> Todos los nodos están conectados a un único cable central (bus). Los datos viajan a lo largo del bus y son accesibles para todos los dispositivos. Es simple y económica, pero un fallo en el bus detiene toda la red.</li>
+        <li><strong>Topología de Estrella:</strong> Todos los nodos se conectan a un punto central (generalmente un hub o un switch). Si un nodo o su cable falla, solo ese nodo se ve afectado, lo que la hace más robusta. Es la más común hoy en día.</li>
+        <li><strong>Topología de Anillo:</strong> Los nodos están conectados en un bucle cerrado, donde cada nodo se conecta exactamente a otros dos. Los datos viajan en una sola dirección alrededor del anillo. Un fallo en un cable o nodo puede interrumpir toda la comunicación.</li>
+        <li><strong>Topología de Malla (Mesh):</strong> Cada nodo está interconectado directamente con uno o más nodos de la red. Una topología de malla "completa" conecta cada nodo con todos los demás, ofreciendo máxima redundancia y fiabilidad, pero es costosa y compleja.</li>
+        <li><strong>Topología Híbrida:</strong> Combina dos o más topologías diferentes en una sola red. Por ejemplo, una red puede usar una topología de estrella en cada departamento y conectarlos todos a través de una topología de bus. Ofrece flexibilidad y se adapta a necesidades específicas.</li>
+    </ul>
+
+    <h3>Comparativa de Topologías de Red</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Topología</th>
+                <th>Ventajas</th>
+                <th>Desventajas</th>
+                <th>Uso Típico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Topología"><strong>Bus</strong></td>
+                <td data-label="Ventajas">Fácil de instalar, bajo costo de cableado.</td>
+                <td data-label="Desventajas">Poco tolerante a fallos, difícil de diagnosticar problemas.</td>
+                <td data-label="Uso Típico">Redes pequeñas y antiguas.</td>
+            </tr>
+            <tr>
+                <td data-label="Topología"><strong>Estrella</strong></td>
+                <td data-label="Ventajas">Fácil gestión y diagnóstico, robusta a fallos de nodo.</td>
+                <td data-label="Desventajas">Punto único de fallo (el centro), más cableado.</td>
+                <td data-label="Uso Típico">Hogares, oficinas (LANs modernas).</td>
+            </tr>
+            <tr>
+                <td data-label="Topología"><strong>Anillo</strong></td>
+                <td data-label="Ventajas">Rendimiento consistente bajo carga, flujo de datos unidireccional.</td>
+                <td data-label="Desventajas">Fallos en un nodo o cable afectan toda la red.</td>
+                <td data-label="Uso Típico">Antiguas LANs (ej. Token Ring), redes de fibra óptica.</td>
+            </tr>
+            <tr>
+                <td data-label="Topología"><strong>Malla</strong></td>
+                <td data-label="Ventajas">Alta redundancia, muy tolerante a fallos, rutas múltiples.</td>
+                <td data-label="Desventajas">Muy costosa, complejidad de instalación y gestión.</td>
+                <td data-label="Uso Típico">Redes críticas (backbones, internet).</td>
+            </tr>
+            <tr>
+                <td data-label="Topología"><strong>Híbrida</strong></td>
+                <td data-label="Ventajas">Flexibilidad, adaptabilidad a necesidades específicas.</td>
+                <td data-label="Desventajas">Mayor complejidad en diseño e implementación.</td>
+                <td data-label="Uso Típico">Grandes empresas, campus universitarios.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Dispositivos de Interconexión</h2>
+    <p>Estos dispositivos son el hardware que permite que los nodos se unan y se comuniquen eficazmente en una red, dirigiendo el tráfico de datos.</p>
+
+    <h3>Tipos Principales de Dispositivos:</h3>
+    <ul>
+        <li><strong>Hub:</strong> Un dispositivo simple que conecta múltiples dispositivos en una red local. Cuando recibe datos, los retransmite a todos los demás puertos. No "intelige", lo que causa colisiones y baja eficiencia. Son obsoletos.</li>
+        <li><strong>Switch (Conmutador):</strong> Un dispositivo más inteligente que el hub. Conecta múltiples dispositivos en una LAN. Aprende las direcciones MAC de los dispositivos conectados y envía los datos solo al puerto de destino específico, mejorando la eficiencia y reduciendo colisiones.</li>
+        <li><strong>Router (Enrutador):</strong> Conecta diferentes redes (ej. tu LAN con Internet). Decide la mejor ruta para enviar paquetes de datos entre redes utilizando direcciones IP. Son esenciales para el acceso a Internet y la comunicación entre subredes.</li>
+        <li><strong>Módem (Modulador/Demodulador):</strong> Un dispositivo que convierte las señales digitales de tu computadora en señales analógicas que pueden viajar por líneas telefónicas, cable o fibra óptica, y viceversa. Es el punto de unión entre tu red local y la red del proveedor de servicios de Internet (ISP).</li>
+    </ul>
+
+    <h3>Comparativa de Dispositivos de Interconexión</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Dispositivo</th>
+                <th>Función Principal</th>
+                <th>Nivel (Modelo OSI)</th>
+                <th>Características Clave</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Dispositivo"><strong>Hub</strong></td>
+                <td data-label="Función Principal">Conecta múltiples dispositivos, retransmite todo.</td>
+                <td data-label="Nivel (Modelo OSI)">Capa 1 (Física)</td>
+                <td data-label="Características Clave">No inteligente, genera colisiones, obsoleto.</td>
+            </tr>
+            <tr>
+                <td data-label="Dispositivo"><strong>Switch</strong></td>
+                <td data-label="Función Principal">Conecta dispositivos dentro de una LAN, dirige tráfico.</td>
+                <td data-label="Nivel (Modelo OSI)">Capa 2 (Enlace de Datos)</td>
+                <td data-label="Características Clave">Inteligente (usa MAC), reduce colisiones, mejora rendimiento LAN.</td>
+            </tr>
+            <tr>
+                <td data-label="Dispositivo"><strong>Router</strong></td>
+                <td data-label="Función Principal">Conecta redes diferentes, enruta tráfico entre ellas.</td>
+                <td data-label="Nivel (Modelo OSI)">Capa 3 (Red)</td>
+                <td data-label="Características Clave">Usa IPs, decide rutas, esencial para Internet.</td>
+            </tr>
+            <tr>
+                <td data-label="Dispositivo"><strong>Módem</strong></td>
+                <td data-label="Función Principal">Convierte señales digitales/analógicas para conexión ISP.</td>
+                <td data-label="Nivel (Modelo OSI)">Capa 1/2</td>
+                <td data-label="Características Clave">Punto de acceso a la red externa (Internet).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="source-link">
+        Fuente: <a href="https://www.ionos.es/digitalguide/redes/conceptos-basicos/topologias-de-red/" target="_blank">IONOS - Topologías de Red</a>,
+        <a href="https://www.redeszone.net/tutoriales/redes-cableadas/dispositivos-interconexion-redes/" target="_blank">RedesZone - Dispositivos de Interconexión</a>
+    </p>
+
+</div>
+
+</body>
+</html>
